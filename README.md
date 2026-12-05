@@ -45,7 +45,7 @@ Navigation uses `onNavigate(viewId)` with ids: `home`, `services`, `offices`, `a
 
 ## Local setup
 
-Requirements: Node.js 18+ (tested on Node 22).
+Requirements: Node.js 20.19+ or 22.12+ (tested on Node 22).
 
 ```bash
 npm install

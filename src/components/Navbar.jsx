@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 const LINKS = [
   { id: 'home', label: 'Home' },
@@ -8,6 +8,18 @@ const LINKS = [
 
 export default function Navbar({ view, onNavigate }) {
   const [open, setOpen] = useState(false)
+    const toggleRef = useRef(null)
+
+  function handleNavKeyDown(event) {
+    if (event.key !== 'Escape' || !open) return
+
+    const toggle = toggleRef.current
+    if (!toggle || toggle.getClientRects().length === 0) return
+
+    event.preventDefault()
+    setOpen(false)
+    toggle.focus()
+  }
 
   function go(id) {
     setOpen(false)
@@ -15,7 +27,7 @@ export default function Navbar({ view, onNavigate }) {
   }
 
   return (
-    <nav className="nav" aria-label="Primary">
+    <nav className="nav" aria-label="Primary" onKeyDown={handleNavKeyDown}>
       <div className="nav-inner">
         <button className="brand" type="button" onClick={() => go('home')}>
           <span className="brand-mark" aria-hidden="true">
@@ -31,6 +43,7 @@ export default function Navbar({ view, onNavigate }) {
         </button>
 
         <button
+          ref={toggleRef}
           className="nav-toggle"
           type="button"
           aria-expanded={open}

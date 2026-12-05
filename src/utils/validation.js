@@ -8,7 +8,11 @@ export function isEmail(value) {
 }
 
 export function isPhone(value) {
-  const digits = String(value ?? '').replace(/\D/g, '')
+  const phone = String(value ?? '').trim()
+
+  if (!/^\+?[0-9 ()-]+$/.test(phone)) return false
+
+  const digits = phone.replace(/[^0-9]/g, '')
   return digits.length >= 9 && digits.length <= 15
 }
 
